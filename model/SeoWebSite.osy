@@ -1,0 +1,13 @@
+namespace Osysharp.Seo;
+
+/// The site itself — its name, and the address a search runs at, so a search engine can offer a search box for it.
+public class SeoWebSite : JsonLd {
+  [ExternalName("@context")] public string Context = "https://schema.org";
+  [ExternalName("@type")] public string Type = "WebSite";
+  [ExternalName("name")] public string Name = "";
+  [ExternalName("url")] public string? Url;
+
+  public override string ToJson() {
+    return JsonSerializer.Serialize(this, new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull });
+  }
+}

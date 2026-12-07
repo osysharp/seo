@@ -2,5 +2,5 @@
 app SeoKitTests {
   model "model/**/*.osy";
   tests "**/*.test.osy";
-  use Osysharp.Seo@0;
+  use Osysharp.Seo@1;
 }

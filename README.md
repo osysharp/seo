@@ -20,7 +20,7 @@ breadcrumb trail, or a site's name and logo beside a link. Each class writes its
 
 ```osy
 // app.osy
-use Osysharp.Seo@0;
+use Osysharp.Seo@1;
 ```
 
 ```osy
@@ -49,7 +49,7 @@ The reference page is `osy docs seo kit`; the head itself is `osy docs head`.
 
 ## Source
 
-`model/Seo.osy`: every class in one file, each one a few lines of fields with their schema.org names.
+`model/SeoAvailability.osy`, `model/SeoCondition.osy`, `model/SeoOffer.osy`, `model/SeoRating.osy`, `model/SeoBrand.osy`, `model/SeoProduct.osy`, `model/SeoBreadcrumb.osy`, `model/SeoBreadcrumbList.osy`, `model/SeoOrganization.osy`, `model/SeoArticle.osy`, `model/SeoWebSite.osy`: every class in one file, each one a few lines of fields with their schema.org names.
 
 ## Examples
 

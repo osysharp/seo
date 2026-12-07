@@ -1,0 +1,24 @@
+namespace Osysharp.Seo;
+
+// The schema.org vocabulary a store and a content site need for rich results, as classes. Every top-level block derives
+// from the core `JsonLd`, so a page's `head { StructuredData = … }` takes any of them, or several in a list:
+//
+//     head { StructuredData = [ new SeoProduct { … }, new SeoBreadcrumbList { … } ]; }
+//
+// ⚑ EACH CLASS IS ITS OWN JSON. Members carry their schema.org spelling with `[ExternalName]`, and a block writes itself
+//   with `JsonSerializer.Serialize(this, WhenWritingNull)` — so a member left null is simply absent, which is what
+//   schema.org means by "not stated". The head escapes the result for the page; nothing here escapes anything itself.
+
+// Each member's `[Value]` is the schema.org URL the JSON carries, which is the spelling Google reads — so both enums are
+// `[Type(string)]`, stored by that string rather than by position.
+/// Whether an offer can be bought now — schema.org's `ItemAvailability`.
+[Type(string)]
+public enum SeoAvailability {
+  [Value("https://schema.org/InStock")] InStock,
+  [Value("https://schema.org/OutOfStock")] OutOfStock,
+  [Value("https://schema.org/PreOrder")] PreOrder,
+  [Value("https://schema.org/BackOrder")] BackOrder,
+  [Value("https://schema.org/LimitedAvailability")] LimitedAvailability,
+  [Value("https://schema.org/SoldOut")] SoldOut,
+  [Value("https://schema.org/Discontinued")] Discontinued,
+}

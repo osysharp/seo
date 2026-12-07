@@ -1,0 +1,17 @@
+namespace Osysharp.Seo;
+
+/// The organization behind the site — its name, address, logo and profiles elsewhere. Usually on the home page.
+public class SeoOrganization : JsonLd {
+  [ExternalName("@context")] public string Context = "https://schema.org";
+  [ExternalName("@type")] public string Type = "Organization";
+  [ExternalName("name")] public string Name = "";
+  [ExternalName("url")] public string? Url;
+  /// An absolute address of the logo.
+  [ExternalName("logo")] public string? Logo;
+  /// Its profiles on other sites — the same organization, elsewhere.
+  [ExternalName("sameAs")] public List<string>? SameAs;
+
+  public override string ToJson() {
+    return JsonSerializer.Serialize(this, new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull });
+  }
+}

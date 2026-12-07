@@ -1,0 +1,7 @@
+namespace Osysharp.Seo;
+
+/// Who makes a product — its `brand`.
+public class SeoBrand {
+  [ExternalName("@type")] public string Type = "Brand";
+  [ExternalName("name")] public string Name = "";
+}

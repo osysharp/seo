@@ -1,0 +1,10 @@
+namespace Osysharp.Seo;
+
+/// The state of the goods — schema.org's `OfferItemCondition`.
+[Type(string)]
+public enum SeoCondition {
+  [Value("https://schema.org/NewCondition")] New,
+  [Value("https://schema.org/UsedCondition")] Used,
+  [Value("https://schema.org/RefurbishedCondition")] Refurbished,
+  [Value("https://schema.org/DamagedCondition")] Damaged,
+}

@@ -1,0 +1,8 @@
+namespace Osysharp.Seo;
+
+/// One step of a breadcrumb trail: what it is called, and where it is.
+public class SeoBreadcrumb {
+  public string Name = "";
+  /// An absolute address. The last step — the page itself — may leave it null.
+  public string? Url;
+}

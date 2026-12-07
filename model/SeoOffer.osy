@@ -1,0 +1,16 @@
+namespace Osysharp.Seo;
+
+/// What a product costs, and whether it can be bought — the `offers` of a `SeoProduct`.
+public class SeoOffer {
+  [ExternalName("@type")] public string Type = "Offer";
+  /// The price, in `Currency`. Written as a number, with a dot — the form schema.org asks for.
+  [ExternalName("price")] public decimal Price;
+  /// ISO 4217 — "SEK", "EUR".
+  [ExternalName("priceCurrency")] public string Currency = "";
+  [ExternalName("availability")] public SeoAvailability? Availability;
+  [ExternalName("itemCondition")] public SeoCondition? Condition;
+  /// The address this offer is bought at — usually the product page itself.
+  [ExternalName("url")] public string? Url;
+  /// The last day this price holds, for a sale.
+  [ExternalName("priceValidUntil")] public DateOnly? PriceValidUntil;
+}

@@ -1,0 +1,10 @@
+namespace Osysharp.Seo;
+
+/// The average of a product's reviews — its `aggregateRating`.
+public class SeoRating {
+  [ExternalName("@type")] public string Type = "AggregateRating";
+  [ExternalName("ratingValue")] public decimal Value;
+  [ExternalName("reviewCount")] public int Count;
+  /// The top of the scale. Null means 5, as schema.org assumes.
+  [ExternalName("bestRating")] public decimal? Best;
+}

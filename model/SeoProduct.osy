@@ -1,0 +1,28 @@
+namespace Osysharp.Seo;
+
+/// A product, for a product page — name, pictures, price and stock, and its rating.
+///
+///     head {
+///       StructuredData = new SeoProduct {
+///         Name = product.Name, Description = product.Summary, Image = [product.PhotoUrl],
+///         Offers = new SeoOffer { Price = product.Price, Currency = "SEK", Availability = SeoAvailability.InStock },
+///       };
+///     }
+public class SeoProduct : JsonLd {
+  [ExternalName("@context")] public string Context = "https://schema.org";
+  [ExternalName("@type")] public string Type = "Product";
+  [ExternalName("name")] public string Name = "";
+  [ExternalName("description")] public string? Description;
+  /// Absolute addresses of the product's pictures, the best first.
+  [ExternalName("image")] public List<string>? Image;
+  [ExternalName("sku")] public string? Sku;
+  [ExternalName("gtin")] public string? Gtin;
+  [ExternalName("brand")] public SeoBrand? Brand;
+  [ExternalName("url")] public string? Url;
+  [ExternalName("offers")] public SeoOffer? Offers;
+  [ExternalName("aggregateRating")] public SeoRating? Rating;
+
+  public override string ToJson() {
+    return JsonSerializer.Serialize(this, new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull });
+  }
+}

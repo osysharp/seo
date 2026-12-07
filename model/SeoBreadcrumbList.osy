@@ -1,0 +1,37 @@
+namespace Osysharp.Seo;
+
+/// Where a page sits in the site — Home › Kettles › Blue Kettle. The steps are numbered for you, in order.
+///
+///     new SeoBreadcrumbList { Steps = [
+///       new SeoBreadcrumb { Name = "Kettles", Url = "https://shop.example.com/c/kettles" },
+///       new SeoBreadcrumb { Name = product.Name },
+///     ] }
+public class SeoBreadcrumbList : JsonLd {
+  public List<SeoBreadcrumb> Steps = [];
+
+  public override string ToJson() {
+    var list = new ListJson();
+    var position = 1;
+    foreach (var step in Steps) {
+      list.Items.Add(new ListItem { Position = position, Name = step.Name, Item = step.Url });
+      position = position + 1;
+    }
+    return JsonSerializer.Serialize(list, new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull });
+  }
+
+  /// One `ListItem` of a `BreadcrumbList`, as the JSON spells it. `SeoBreadcrumbList` builds these; an app writes
+  /// `SeoBreadcrumb`s.
+  public class ListItem {
+    [ExternalName("@type")] public string Type = "ListItem";
+    [ExternalName("position")] public int Position;
+    [ExternalName("name")] public string Name = "";
+    [ExternalName("item")] public string? Item;
+  }
+
+  /// What a `SeoBreadcrumbList` writes — its steps numbered from 1.
+  public class ListJson {
+    [ExternalName("@context")] public string Context = "https://schema.org";
+    [ExternalName("@type")] public string Type = "BreadcrumbList";
+    [ExternalName("itemListElement")] public List<ListItem> Items = [];
+  }
+}

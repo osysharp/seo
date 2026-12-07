@@ -1,0 +1,25 @@
+namespace Osysharp.Seo;
+
+/// An article — a help page, a guide, a post: its headline, its line, its language and when it was published and last
+/// changed. `Type` is "Article" unless you say "TechArticle" (a how-to) or "NewsArticle".
+///
+///     head { StructuredData = new SeoArticle { Headline = page.Title, Description = page.Summary, Language = "en",
+///                                              Modified = page.UpdatedAt, Url = App.BaseUrl + "/help/" + page.Slug }; }
+public class SeoArticle : JsonLd {
+  [ExternalName("@context")] public string Context = "https://schema.org";
+  [ExternalName("@type")] public string Type = "Article";
+  [ExternalName("headline")] public string Headline = "";
+  [ExternalName("description")] public string? Description;
+  /// BCP-47 — "en", "sv".
+  [ExternalName("inLanguage")] public string? Language;
+  [ExternalName("datePublished")] public DateTime? Published;
+  [ExternalName("dateModified")] public DateTime? Modified;
+  /// Absolute addresses of its pictures, the best first.
+  [ExternalName("image")] public List<string>? Image;
+  [ExternalName("url")] public string? Url;
+  [ExternalName("publisher")] public SeoOrganization? Publisher;
+
+  public override string ToJson() {
+    return JsonSerializer.Serialize(this, new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull });
+  }
+}
